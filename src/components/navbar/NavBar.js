@@ -21,7 +21,7 @@ function NavBar() {
 
     return (
         <header>
-            <Link to="/my-web-page" onClick={closeNavBar}>
+            <Link to="/" onClick={closeNavBar}>
                 <img className={styles.img_logo} src={imgLogo} alt="My Logo" />
             </Link>
 
@@ -29,7 +29,7 @@ function NavBar() {
                 <button className={styles.closeBtn} onClick={showNavBar}>
                     <FaTimes />
                 </button>
-                <Link to="/my-web-page" onClick={closeNavBar}>Home</Link>
+                <Link to="/" onClick={closeNavBar}>Home</Link>
                 <Link to="/timeline" onClick={closeNavBar}>My Trajectory</Link>
                 <Link to="/projects" onClick={closeNavBar}>Projects</Link>
             </nav>

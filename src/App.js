@@ -19,7 +19,7 @@ function App() {
         <Container>
           <Routes>
 
-            <Route path="/my-web-page" element={<Home />} />
+            <Route path="/" element={<Home />} />
 
             <Route path="/timeline" element={<Timeline />} />
 
