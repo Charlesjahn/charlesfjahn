@@ -4,7 +4,7 @@ import { collection, addDoc, Timestamp } from 'firebase/firestore'
 import { auth, db } from '../../firebase'
 import styles from './Admin.module.css'
 
-const emptyForm = {
+const emptyTimeline = {
     title: '',
     location: '',
     description: '',
@@ -14,13 +14,24 @@ const emptyForm = {
     type: 'tech'
 }
 
+const emptyProject = {
+    name: '',
+    description: '',
+    type: 'javascript',
+    code: '',
+    live: '',
+    order: ''
+}
+
 function Admin() {
-    const [showForm, setShowForm] = useState(false)
     const [user, setUser] = useState(null)
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     const [error, setError] = useState('')
-    const [form, setForm] = useState(emptyForm)
+    const [form, setForm] = useState(emptyTimeline)
+    const [projectForm, setProjectForm] = useState(emptyProject)
+    const [showForm, setShowForm] = useState(false)
+    const [showProjectForm, setShowProjectForm] = useState(false)
     const [message, setMessage] = useState('')
 
     useEffect(() => {
@@ -38,8 +49,11 @@ function Admin() {
         setForm({ ...form, [e.target.name]: e.target.value })
     }
 
+    function handleProjectChange(e) {
+        setProjectForm({ ...projectForm, [e.target.name]: e.target.value })
+    }
+
     function handleAdd(e) {
-        
         e.preventDefault()
         setMessage('')
         addDoc(collection(db, 'timeline'), {
@@ -52,9 +66,28 @@ function Admin() {
             startdate: Timestamp.fromDate(new Date(form.startdate))
         })
             .then(() => {
-                setMessage('Item added!')
-                setForm(emptyForm)
+                setMessage('Timeline item added!')
+                setForm(emptyTimeline)
                 setShowForm(false)
+            })
+            .catch(() => setMessage('Something went wrong'))
+    }
+
+    function handleAddProject(e) {
+        e.preventDefault()
+        setMessage('')
+        addDoc(collection(db, 'projects'), {
+            name: projectForm.name.trim(),
+            description: projectForm.description,
+            type: projectForm.type,
+            code: projectForm.code.trim(),
+            live: projectForm.live.trim(),
+            order: Date.now()
+        })
+            .then(() => {
+                setMessage('Project added!')
+                setProjectForm(emptyProject)
+                setShowProjectForm(false)
             })
             .catch(() => setMessage('Something went wrong'))
     }
@@ -108,6 +141,31 @@ function Admin() {
                         <option value="education">education</option>
                     </select>
                     <button className={styles.btn} type="submit">Add item</button>
+                </form>
+            )}
+
+            <button className={styles.btn} onClick={() => setShowProjectForm(!showProjectForm)}>
+                {showProjectForm ? 'Cancel' : 'Add project'}
+            </button>
+
+            {showProjectForm && (
+                <form className={styles.form} onSubmit={handleAddProject}>
+                    <input name="name" placeholder="Name (same as the image file)"
+                        value={projectForm.name} onChange={handleProjectChange} required />
+                    <textarea name="description" placeholder="Description" rows="3"
+                        value={projectForm.description} onChange={handleProjectChange} required />
+                    <select name="type" value={projectForm.type} onChange={handleProjectChange}>
+                        <option value="javascript">javascript</option>
+                        <option value="react">react</option>
+                        <option value="python">python</option>
+                        <option value="java">java</option>
+                        <option value="unity">unity</option>
+                    </select>
+                    <input name="code" placeholder="Code link (GitHub)"
+                        value={projectForm.code} onChange={handleProjectChange} required />
+                    <input name="live" placeholder="Live link (optional)"
+                        value={projectForm.live} onChange={handleProjectChange} />
+                    <button className={styles.btn} type="submit">Add project</button>
                 </form>
             )}
 

@@ -9,10 +9,9 @@ import React, { useState, useEffect } from 'react';
 
 function Timeline() {
     const [projects, setProjects] = useState([]);
-    const urlGitHub = 'https://api.github.com/users/Charlesjahn/repos'
 
     useEffect(() => {
-        const q = query(collection(db, 'projects'), orderBy('order'))
+        const q = query(collection(db, 'projects'), orderBy('order', 'desc'))
         getDocs(q)
             .then(snap => setProjects(snap.docs.map(d => ({ id: d.id, ...d.data() }))))
             .catch(err => console.log(err))
