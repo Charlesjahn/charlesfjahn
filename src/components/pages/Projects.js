@@ -1,5 +1,7 @@
 import 'react-vertical-timeline-component/style.min.css'
 import styles from './Projects.module.css'
+import { collection, getDocs, query, orderBy } from 'firebase/firestore'
+import { db } from '../../firebase'
 
 import { FaPython, FaJava, FaJs, FaReact, FaUnity } from 'react-icons/fa'
 
@@ -10,14 +12,10 @@ function Timeline() {
     const urlGitHub = 'https://api.github.com/users/Charlesjahn/repos'
 
     useEffect(() => {
-        fetch(urlGitHub, {
-            method: 'GET'
-        })
-            .then((reponse) => reponse.json())
-            .then(data => setProjects(data))
-            .catch((err) => {
-                console.log(err)
-            })
+        const q = query(collection(db, 'projects'), orderBy('order'))
+        getDocs(q)
+            .then(snap => setProjects(snap.docs.map(d => ({ id: d.id, ...d.data() }))))
+            .catch(err => console.log(err))
     }, [])
 
     function whichStyle(type) {
@@ -26,7 +24,7 @@ function Timeline() {
             javascript: { color: "#F9C74F" },
             python: { color: "#00FF00" },
             java: { color: "#FF6347" },
-            react: { color: "#00BFFF" },            
+            react: { color: "#00BFFF" },
             unity: { color: "#c300ff" },
         };
         return styleMap[type] || {};
@@ -67,38 +65,24 @@ function Timeline() {
 
             <div className={styles.div_projects}>
                 {
-                    projects.map(p => {
+                    projects.map(p => (
+                        <div className={styles.project} key={p.id}>
+                            <h3>
+                                {capitalizeTitle(p.name)}
+                                <span className={styles.iconspan} style={whichStyle(p.type)}>{whichIcon(p.type)}</span>
+                            </h3>
+                            <p>{p.description}</p>
 
-                        const typeLanguase = p.topics[0]?.toLowerCase();
+                            {whichImg(p.name) && <img src={whichImg(p.name)} alt={p.name} />}
 
-                        return (
-                            p.name.toUpperCase() !== "CHARLESJAHN" && (
-                                <div className={styles.project}>
-                                    
-                                    <h3>
-                                        {capitalizeTitle(p.name)} 
-                                        <span className={styles.iconspan} style={whichStyle(typeLanguase)} >{whichIcon(typeLanguase)}</span>
-                                        </h3>
-                                    <p>{p.description}</p>
-
-                                    {whichImg(p.name) && <img src={whichImg(p.name)} alt={p.name} />}
-
-                                    <div className={styles.divbtn}>
-                                        <a href={p.html_url} target="_blank" rel="noopener noreferrer">Code</a>
-                                        {p.has_pages ? (
-                                            <a href={`https://charlesjahn.github.io/${p.name}/`} target="_blank" rel="noopener noreferrer">
-                                                Check it
-                                            </a>
-                                        ) : (
-                                            <a href={p.homepage} target="_blank" rel="noopener noreferrer">
-                                                Check it
-                                            </a>
-                                        )}
-                                    </div>
-                                </div>
-                            )
-                        )
-                    })
+                            <div className={styles.divbtn}>
+                                <a href={p.code} target="_blank" rel="noopener noreferrer">Code</a>
+                                {p.live && (
+                                    <a href={p.live} target="_blank" rel="noopener noreferrer">Check it</a>
+                                )}
+                            </div>
+                        </div>
+                    ))
                 }
             </div>
         </section>
