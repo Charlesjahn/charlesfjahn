@@ -3,18 +3,25 @@ import styles from './Timeline.module.css'
 
 import { FaBirthdayCake, FaUserGraduate, FaBook, FaIndustry, FaPlaneArrival } from 'react-icons/fa'
 
-import timelineElements from '../layout/TimelineElements'
+import { useState, useEffect } from 'react'
+import { collection, getDocs, query, orderBy } from 'firebase/firestore'
+import { db } from '../../firebase'
 
 import {
     VerticalTimeline,
     VerticalTimelineElement
 } from 'react-vertical-timeline-component'
 
-import { useState } from 'react'
-
 
 function Timeline() {
-    const timelineReverse = timelineElements.reverse()
+    const [items, setItems] = useState([])
+
+    useEffect(() => {
+        const q = query(collection(db, 'timeline'), orderBy('startdate', 'desc'))
+            getDocs(q)
+            .then(snap => setItems(snap.docs.map(d => ({ id: d.id, ...d.data() }))))
+            .catch(err => console.log(err))
+    }, [])
 
     const [selectedOption, setSelectedOption] = useState('tech');
 
@@ -61,7 +68,7 @@ function Timeline() {
                 </select>
             </div>
             <VerticalTimeline className={styles.verti_timel}>
-                {timelineReverse.map(e => {
+                {items.map(e => {
                     const shouldRender =
                         (selectedOption === "tech" && e.type === "tech") ||
                         (selectedOption === "profession" && e.type === "profession") ||
