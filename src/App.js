@@ -8,6 +8,7 @@ import Home from './components/pages/Home'
 import Timeline from './components/pages/Timeline'
 import Projects from './components/pages/Projects'
 import Container from './components/layout/Container'
+import Admin from './components/pages/Admin'
 
 function App() {
 
@@ -24,6 +25,8 @@ function App() {
             <Route path="/timeline" element={<Timeline />} />
 
             <Route path="/projects" element={<Projects />} />
+
+            <Route path="/Admin" element={<Admin />} />
 
           </Routes>
         </Container>

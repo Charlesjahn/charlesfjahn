@@ -2,9 +2,8 @@
 
 .verti_timel {
     color: var(--color-secondary);
-
+    width: 100%;
 }
-
 .sectionTL svg {
     color: var(--color-black1);
 }

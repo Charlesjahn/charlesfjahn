@@ -1,0 +1,63 @@
+@import url('../layout/GlobalStyle.css');
+
+.admin {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--color-white);
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    width: 20em;
+    max-width: 90%;
+    margin: 1em;
+}
+
+.form input,
+.form textarea,
+.form select {
+    background-color: var(--color-secondary);
+    color: var(--color-white);
+    border: none;
+    outline: none;
+    padding: 0.6em 1em;
+    font-size: large;
+    border-radius: 1em;
+    box-shadow: 0px 0px 10px var(--color-white-trans);
+    transition: 0.5s;
+}
+
+.form input:focus,
+.form textarea:focus,
+.form select:focus,
+.form input:hover {
+    box-shadow: 0px 0px 10px var(--color-primary-trans),
+        0px 0px 20px var(--color-primary-trans);
+}
+
+.btn {
+    background-color: var(--color-secondary);
+    color: var(--color-primary);
+    padding: 0.5em 1em;
+    font-size: large;
+    border: none;
+    cursor: pointer;
+    border-radius: 15px;
+    transition: 0.5s;
+    box-shadow: 0px 0px 10px var(--color-primary-trans),
+        0px 0px 20px var(--color-primary-trans);
+}
+
+.btn:hover {
+    color: var(--color-thirdy);
+    box-shadow: 0px 0px 10px var(--color-thirdy-trans),
+        0px 0px 20px var(--color-thirdy-trans);
+}
+
+.error {
+    color: var(--color-thirdy);
+}
