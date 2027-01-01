@@ -1,9 +1,15 @@
 @import url('../layout/GlobalStyle.css');
 
-.verti_timel {
+.sectionTL .verti_timel {
     color: var(--color-secondary);
     width: 100%;
+    max-width: 1500px;
 }
+
+.verti_timel :global(.vertical-timeline-element) {
+    margin: 2em 0;
+}
+
 .sectionTL svg {
     color: var(--color-black1);
 }
@@ -29,7 +35,8 @@
 
     text-align: justify;
 }
-.sectionTL h1{
+
+.sectionTL h1 {
     margin-bottom: 0;
 }
 
@@ -71,12 +78,66 @@
         0px 0px 20px var(--color-primary-trans);
 }
 
+.actions {
+    position: absolute;
+    top: 0.6em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4em;
+}
+
+.actions_left {
+    left: 0.6em;
+}
+
+.actions_right {
+    right: 0.6em;
+}
+
+.action_btn {
+    background-color: var(--color-secondary);
+    color: var(--color-primary);
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9em;
+    padding: 0.3em 1em;
+    border-radius: 15px;
+    transition: 0.5s;
+    box-shadow: 0px 0px 6px var(--color-primary-trans),
+        0px 0px 12px var(--color-primary-trans);
+}
+
+.action_btn:hover {
+    color: var(--color-white);
+    box-shadow: 0px 0px 8px var(--color-primary),
+        0px 0px 16px var(--color-primary-trans);
+}
+
+.delete_btn {
+    color: var(--color-thirdy);
+    box-shadow: 0px 0px 6px var(--color-thirdy-trans),
+        0px 0px 12px var(--color-thirdy-trans);
+}
+
+.delete_btn:hover {
+    color: var(--color-white);
+    box-shadow: 0px 0px 8px var(--color-thirdy),
+        0px 0px 16px var(--color-thirdy-trans);
+}
+
 @media only screen and (max-width: 1170px) {
     .verti_timel_ele .date {
         color: var(--color-secondary);
     }
 }
 
+@media only screen and (max-width: 1169px) {
+    .actions_left {
+        left: auto;
+        right: 0.6em;
+    }
+}
 
 @media only screen and (max-width: 750px) {
     .verti_timel_ele h3 {
@@ -93,6 +154,7 @@
     .verti_timel_ele .date {
         font-size: 1em;
     }
+
     .select {
         justify-content: space-around;
     }
