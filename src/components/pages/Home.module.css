@@ -85,6 +85,8 @@
 .text_home {
     text-align: left;
     max-width: 38em;
+    padding: 0.5em;
+    margin: 0.5em;
 }
 
 .text_home .greeting {
@@ -98,10 +100,7 @@
     margin: 0.3em 0 1em;
 }
 
-.text_home p {
-    padding: 0.5em;
-    margin: 0.5em;
-}
+
 
 .img_div {
     margin-top: 0;
