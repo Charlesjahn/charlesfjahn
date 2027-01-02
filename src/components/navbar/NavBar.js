@@ -30,9 +30,8 @@ function NavBar() {
                     <FaTimes />
                 </button>
                 <Link to="/" onClick={closeNavBar}>Home</Link>
-                <Link to="/timeline" onClick={closeNavBar}>My Trajectory</Link>
+                <Link to="/timeline" onClick={closeNavBar}>About</Link>
                 <Link to="/projects" onClick={closeNavBar}>Projects</Link>
-                <Link to="/admin" onClick={closeNavBar}>Admin</Link>
             </nav>
 
             <button className={styles.nav_btn} onClick={showNavBar}>
