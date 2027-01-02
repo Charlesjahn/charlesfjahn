@@ -60,3 +60,7 @@ footer a{
 .link:hover {
     background-color: rgb(0, 119, 181);
 }
+
+:global(#root) {
+    padding-bottom: 9em;
+}
