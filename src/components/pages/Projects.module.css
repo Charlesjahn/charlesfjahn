@@ -208,6 +208,12 @@
     border-color: var(--color-primary);
 }
 
+.project .iconspan {
+    margin: 0 0.3em;
+    font-size: 0.9em;
+    vertical-align: middle;
+}
+
 @media only screen and (max-width: 1100px) {
     .div_projects {
         grid-template-columns: repeat(2, 1fr);

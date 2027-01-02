@@ -2,31 +2,32 @@
 
 .footer {
     background-color: var(--color-secondary);
-    padding: 1em;
+    padding: 0.5em 1em;
     text-align: center;
     position: fixed;
     bottom: 0;
     left: 0;
-    width: 100%;    
+    width: 100%;
+    box-sizing: border-box;
     color: var(--color-white);
     cursor: default;
     z-index: 1;
 }
-
 footer .copy_right_span {
     color: var(--color-primary);
 }
 
-footer svg{
+footer svg {
     font-size: 1.5em;
     color: var(--color-white);
     border-radius: 20%;
     transition: 1s;
 }
 
-footer a{
+footer a {
     margin: 0.2em 0.8em;
 }
+
 .admin_link {
     font-size: 0.7em;
     color: var(--color-grey);
@@ -44,7 +45,7 @@ footer a{
 }
 
 .whats:hover {
-    background-color: #25D366;    
+    background-color: #25D366;
     color: var(--color-secondary-trans);
 }
 
@@ -60,7 +61,12 @@ footer a{
 .link:hover {
     background-color: rgb(0, 119, 181);
 }
+.footer p {
+    margin: 0;
+    padding: 0;
+}
 
-:global(#root) {
-    padding-bottom: 9em;
+.social {
+    line-height: 1;
+    margin-bottom: 0.3em;
 }

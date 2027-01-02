@@ -99,7 +99,8 @@
 }
 
 .text_home p {
-    padding: 0;
+    padding: 0.5em;
+    margin: 0.5em;
 }
 
 .img_div {
