@@ -1,5 +1,5 @@
 
-:root[data-theme="pro"] {
+:root {
     --color-primary: rgba(47, 155, 255, 1);
     --color-primary-trans: rgba(47, 155, 255, 0.2);
 
@@ -21,18 +21,18 @@
     --color-grey-trans: rgba(148, 163, 184, 0.5);
 }
 
-:root[data-theme="pro"] body {
+:root body {
     font-family: 'DM Sans', sans-serif;
 }
 
-:root[data-theme="pro"] h1,
-:root[data-theme="pro"] h2,
-:root[data-theme="pro"] h3 {
+:root h1,
+:root h2,
+:root h3 {
     font-family: 'Lora', serif;
     font-weight: 400;
 }
 
-:root[data-theme="pro"] button {
+:root button {
     background: var(--color-primary);
     color: var(--color-secondary);
     border: none;
@@ -40,49 +40,49 @@
     box-shadow: none;
 }
 
-:root[data-theme="pro"] button[class*="delete_btn"] {
+:root button[class*="delete_btn"] {
     background: transparent;
     color: var(--color-thirdy);
     border: 1px solid var(--color-thirdy);
 }
 
-:root[data-theme="pro"] button {
+:root button {
     cursor: pointer;
     transition: 0.25s;
 }
 
-:root[data-theme="pro"] button:hover {
+:root button:hover {
     filter: brightness(1.15);
     transform: translateY(-2px);
 }
 
-:root[data-theme="pro"] button:active {
+:root button:active {
     transform: translateY(0);
 }
 
-:root[data-theme="pro"] button[class*="delete_btn"]:hover {
+:root button[class*="delete_btn"]:hover {
     background: var(--color-thirdy);
     color: var(--color-secondary);
     filter: none;
 }
 
-:root[data-theme="pro"] body {
+:root body {
     background: radial-gradient(circle at 50% 0%, #0d1f45 0%, #050b1a 60%);
     background-attachment: fixed;
 }
 
-:root[data-theme="pro"] button[class*="folder_btn"] {
+:root button[class*="folder_btn"] {
     background: none;
     border: none;
     border-radius: 0;
     color: var(--color-primary);
 }
 
-:root[data-theme="pro"] button[class*="folder_btn"]:hover {
+:root button[class*="folder_btn"]:hover {
     filter: none;
 }
 
-:root[data-theme="pro"] button[class*="close_btn"] {
+:root button[class*="close_btn"] {
     background-color: var(--color-secondary);
     color: var(--color-white);
     border: 1px solid var(--color-white-trans);
