@@ -1,25 +1,72 @@
-:root {
 
-    --color-primary: rgba(76, 162, 244, 1);
-    --color-primary-trans: rgb(76, 162, 244, 0.5);
+:root[data-theme="pro"] {
+    --color-primary: rgba(47, 155, 255, 1);
+    --color-primary-trans: rgba(47, 155, 255, 0.2);
 
-    --color-secondary: rgb(0, 13, 26);
-    --color-secondary-trans: rgb(2, 19, 35, 0.5);
+    --color-secondary: rgb(5, 11, 26);
+    --color-secondary-trans: rgba(5, 11, 26, 0.5);
 
-    --color-thirdy: rgba(248, 78, 146, 1);
-    --color-thirdy-trans: rgba(248, 78, 146, 0.5);
+    --color-thirdy: rgba(248, 113, 113, 1);
+    --color-thirdy-trans: rgba(248, 113, 113, 0.2);
 
+    --color-white: rgb(214, 225, 245);
+    --color-white-trans: rgba(214, 225, 245, 0.15);
 
-    --color-white: rgb(243, 243, 243);
-    --color-white-trans: rgba(233, 233, 233, 0.5);
+    --color-black1: rgba(5, 11, 26, 1);
+    --color-black1-trans: rgba(5, 11, 26, 0.85);
 
-    --color-black1: rgba(14, 14, 14, 1);
-    --color-black1-trans: rgba(14, 14, 14, 0.85);
+    --color-black2: rgba(10, 18, 38, 1);
 
-    --color-black2: rgba(41, 41, 41, 1);
+    --color-grey: rgb(148, 163, 184);
+    --color-grey-trans: rgba(148, 163, 184, 0.5);
+}
 
-    --color-grey: rgb(190, 190, 190);
-    --color-grey-trans: rgba(175, 175, 175, 0.5);
+:root[data-theme="pro"] body {
+    font-family: 'DM Sans', sans-serif;
+}
 
+:root[data-theme="pro"] h1,
+:root[data-theme="pro"] h2,
+:root[data-theme="pro"] h3 {
+    font-family: 'Lora', serif;
+    font-weight: 400;
+}
 
+:root[data-theme="pro"] button {
+    background: var(--color-primary);
+    color: var(--color-secondary);
+    border: none;
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+:root[data-theme="pro"] button[class*="delete_btn"] {
+    background: transparent;
+    color: var(--color-thirdy);
+    border: 1px solid var(--color-thirdy);
+}
+
+:root[data-theme="pro"] button {
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+:root[data-theme="pro"] button:hover {
+    filter: brightness(1.15);
+    transform: translateY(-2px);
+}
+
+:root[data-theme="pro"] button:active {
+    transform: translateY(0);
+}
+
+:root[data-theme="pro"] button[class*="delete_btn"]:hover {
+    background: var(--color-thirdy);
+    color: var(--color-secondary);
+    filter: none;
+}
+
+:root[data-theme="pro"] body {
+    background: radial-gradient(circle at 50% 0%, #0d1f45 0%, #050b1a 60%);
+    background-attachment: fixed;
 }

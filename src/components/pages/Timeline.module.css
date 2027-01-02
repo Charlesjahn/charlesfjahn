@@ -110,6 +110,7 @@
 
 .action_btn:hover {
     color: var(--color-white);
+    background-color: white;
     box-shadow: 0px 0px 8px var(--color-primary),
         0px 0px 16px var(--color-primary-trans);
 }
