@@ -27,6 +27,17 @@ footer svg{
 footer a{
     margin: 0.2em 0.8em;
 }
+.admin_link {
+    font-size: 0.7em;
+    color: var(--color-grey);
+    opacity: 0.5;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.admin_link:hover {
+    opacity: 1;
+}
 
 .insta:hover {
     background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888, #9012fe, #6b13d4, #3814a2, #051b80, #051b80);

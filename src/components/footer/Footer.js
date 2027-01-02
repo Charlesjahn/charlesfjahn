@@ -1,5 +1,6 @@
 import styles from './Footer.module.css'
 import { FaInstagram, FaLinkedin, FaGithub, FaWhatsapp, FaEnvelope } from 'react-icons/fa'
+import { Link } from 'react-router-dom'
 
 function Footer() {
 
@@ -25,7 +26,8 @@ function Footer() {
             </div>
             <p>
                 <span className={styles.copy_right_span}>Charles Franklin Jahn</span> &copy; 2023
-            </p>
+            
+            <Link to="/admin" className={styles.admin_link}>Admin</Link></p>
         </footer>
     )
 }
