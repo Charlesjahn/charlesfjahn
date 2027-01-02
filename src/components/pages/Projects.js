@@ -2,8 +2,7 @@ import styles from './Projects.module.css'
 import { collection, getDocs, doc, updateDoc, deleteDoc } from 'firebase/firestore'
 import { onAuthStateChanged } from 'firebase/auth'
 import { db, auth } from '../../firebase'
-
-import { FaRegFolderOpen, FaGithub, FaExternalLinkAlt, FaTimes } from 'react-icons/fa'
+import { FaRegFolderOpen, FaGithub, FaExternalLinkAlt, FaTimes, FaPython, FaJava, FaJs, FaReact, FaUnity } from 'react-icons/fa'
 
 import React, { useState, useEffect } from 'react'
 
@@ -16,14 +15,14 @@ function Projects() {
     const [openImg, setOpenImg] = useState(null)
 
     useEffect(() => {
-    getDocs(collection(db, 'projects'))
-        .then(snap => {
-            const list = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-            list.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }))
-            setProjects(list)
-        })
-        .catch(err => console.log(err))
-}, [])
+        getDocs(collection(db, 'projects'))
+            .then(snap => {
+                const list = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+                list.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }))
+                setProjects(list)
+            })
+            .catch(err => console.log(err))
+    }, [])
 
     useEffect(() => {
         return onAuthStateChanged(auth, u => setUser(u))
@@ -32,7 +31,27 @@ function Projects() {
     function capitalizeTitle(title) {
         return title.replace(/(?:^|\s)\w/g, firstLetter => firstLetter.toUpperCase())
     }
+    function whichStyle(type) {
+        const styleMap = {
+            javascript: { color: "#F9C74F" },
+            python: { color: "#00FF00" },
+            java: { color: "#FF6347" },
+            react: { color: "#00BFFF" },
+            unity: { color: "#c300ff" },
+        }
+        return styleMap[type] || {}
+    }
 
+    function whichIcon(type) {
+        const iconMap = {
+            python: <FaPython />,
+            javascript: <FaJs />,
+            java: <FaJava />,
+            react: <FaReact />,
+            unity: <FaUnity />,
+        }
+        return iconMap[type] || null
+    }
     function getTags(p) {
         if (p.tags) return p.tags.split(',').map(t => t.trim()).filter(Boolean)
         return p.type ? [p.type] : []
@@ -140,7 +159,10 @@ function Projects() {
                                     </div>
                                 </div>
 
-                                <h3>{capitalizeTitle(p.name)}</h3>
+                                <h3>
+                                    {capitalizeTitle(p.name)}
+                                    <span className={styles.iconspan} style={whichStyle(p.type)}>{whichIcon(p.type)}</span>
+                                </h3>
                                 <p>{p.description}</p>
 
                                 <ul className={styles.tags}>
